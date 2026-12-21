@@ -5,7 +5,7 @@ int main(void)
     FILE *fp = fopen("sample.bin", "rb");
     if (fp == NULL)
     {
-        printf("NG\n");
+        printf("NG");
         return 0;
     }
 
@@ -16,7 +16,8 @@ int main(void)
     int idx;
     if (scanf("%d", &idx) != 1) return 0;
 
-    /* TODO: 0 <= idx && idx < size なら %02x で出力、範囲外なら NG を出力 */
+    if (idx >= 0 && idx < size) printf("%02x", (unsigned int)buf[idx]);
+    else printf("NG");
 
     return 0;
 }
